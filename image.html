@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Interactive Image Gallery</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 40px;
+  }
+
+  #preview {
+    width: 400px;
+    height: 300px;
+    margin: 0 auto 20px auto;
+    background-size: cover;
+    background-position: center;
+    background-color: #eee;
+    border: 2px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  #preview p {
+    background: rgba(255,255,255,0.8);
+    padding: 8px 12px;
+    border-radius: 4px;
+    color: #333;
+  }
+
+  #thumbnails img {
+    width: 100px;
+    height: 75px;
+    object-fit: cover;
+    margin: 5px;
+    cursor: pointer;
+    border: 2px solid transparent;
+    transition: border-color 0.2s;
+  }
+
+  #thumbnails img:hover {
+    border-color: #333;
+  }
+</style>
+</head>
+<body>
+
+  <h1>Thư viện ảnh</h1>
+
+  <!-- Khung hiển thị ảnh lớn -->
+  <div id="preview">
+    <p>Hover over an image below to display it here.</p>
+  </div>
+
+  <!-- Các ảnh nhỏ -->
+  <div id="thumbnails">
+    <img src="https://picsum.photos/id/10/300/200" alt="Rừng cây xanh mát" onmouseover="update(this)" onmouseout="revert()">
+    <img src="https://picsum.photos/id/20/300/200" alt="Bàn phím máy tính cổ" onmouseover="update(this)" onmouseout="revert()">
+    <img src="https://picsum.photos/id/30/300/200" alt="Cận cảnh bàn phím" onmouseover="update(this)" onmouseout="revert()">
+    <img src="https://picsum.photos/id/40/300/200" alt="Cây xanh trong nhà" onmouseover="update(this)" onmouseout="revert()">
+    <img src="https://picsum.photos/id/50/300/200" alt="Phong cảnh núi non" onmouseover="update(this)" onmouseout="revert()">
+  </div>
+
+<script>
+  function update(previewPic) {
+    // 3.1 Kiểm tra sự kiện có kích hoạt không
+    console.log("update() được gọi");
+
+    // 3.2 In ra thông tin alt và src của ảnh đang hover
+    console.log("alt:", previewPic.alt);
+    console.log("src:", previewPic.src);
+
+    // 3.3 Thay đổi văn bản của khung preview
+    document.querySelector("#preview p").textContent = previewPic.alt;
+
+    // 3.5 Thay đổi hình nền của khung preview
+    document.getElementById("preview").style.backgroundImage =
+      "url(" + previewPic.src + ")";
+  }
+
+  function revert() {
+    // 4.1 Đưa background về rỗng
+    document.getElementById("preview").style.backgroundImage = "url('')";
+
+    // 4.2 Đưa văn bản về mặc định
+    document.querySelector("#preview p").textContent =
+      "Hover over an image below to display it here.";
+  }
+</script>
+
+</body>
+</html>
